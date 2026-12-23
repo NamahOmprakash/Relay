@@ -1,0 +1,16 @@
+# Local project context and coursework
+/docs/
+/AGENTS.md
+/AI_CONTEXT.md
+/START_HERE.md
+/PROJECT_BRIEF.md
+/Relay_Full_Context.md
+/Relay_Project.zip
+
+# Machine-specific files and credentials
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
