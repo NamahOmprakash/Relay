@@ -5,7 +5,8 @@ import sqlite3
 from tkinter import TclError
 
 from .board import run_board
-from .storage import check_sqlite
+from .coordinator import ProjectCoordinator
+from .storage import ProjectStore, default_database
 
 
 def main() -> int:
@@ -15,18 +16,21 @@ def main() -> int:
     )
     logging.info("Starting Relay.")
 
-    # Only show a successful startup after the database check has passed.
     try:
-        check_sqlite()
-    except sqlite3.Error as error:
-        logging.error("SQLite startup check failed: %s", error)
+        coordinator = ProjectCoordinator(ProjectStore(default_database()))
+    except (OSError, sqlite3.Error) as error:
+        logging.error(
+            "Could not open Relay data (%s). Check storage access and database "
+            "compatibility before restarting. Keep the existing database.",
+            type(error).__name__,
+        )
         return 1
 
-    logging.info("SQLite connection verified.")
+    logging.info("Project storage ready.")
     try:
-        run_board()
+        run_board(coordinator)
     except TclError as error:
-        logging.error("Tkinter window failed: %s", error)
+        logging.error("Tkinter window failed (%s).", type(error).__name__)
         return 1
 
     logging.info("Relay closed.")
