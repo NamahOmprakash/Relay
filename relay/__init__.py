@@ -1,0 +1,1 @@
+"""Relay desktop application."""
