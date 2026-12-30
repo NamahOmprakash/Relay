@@ -1,18 +1,53 @@
 # Relay
 
-Relay is a personal bounty board for unfinished software projects. The idea is to let a developer leave a goal, step away and come back to a small result they can evaluate.
+**A personal AI-assisted development board for unfinished projects.**
 
-## First use case
+Relay is designed to help developers continue useful work during periods when they are unavailable. Its first use case focuses on game development.
 
-Imagine leaving a game project with a goal to explore a maze mechanic. During an eligible idle period, one agent could prepare a playable experiment in a separate copy. The board would show what changed, what was checked and what still needs a decision. The developer could try the maze without changing the original game.
+## The problem
 
-## Design priorities
+Developers often have unfinished tasks and access to AI assistants but forget to initiate work before becoming occupied with other responsibilities.
 
-- Prioritise existing tasks that move a project closer to release.
-- Keep experiments separate and leave integration to the developer.
-- Pause when pending reviews would take too much of the developer’s time.
-- Distinguish ideas, attempts and verified results.
+Returning to an unchanged project can make it harder to regain momentum. Uncontrolled automation can introduce additional problems through unwanted changes, excessive review effort and resource consumption.
 
-## Status
+## The proposed solution
 
-Product discovery is complete. Functional requirements are next. Relay is in planning and has no runnable release yet.
+A developer could use Relay in six steps.
+
+1. Register a game and define its development objective.
+2. Create tasks and specify permitted actions.
+3. Configure resource limits and scheduling preferences.
+4. Allow eligible tasks to begin automatically.
+5. Review isolated results, evidence and limitations.
+6. Accept, reject or defer results while retaining control over integration.
+
+## Intended first release
+
+- One project owner and one game.
+- One working AI agent and one authorised resource.
+- Task prioritisation and independent suggestions.
+- Usage pacing and near-reset scheduling.
+- Configurable review budgets and resource protection.
+- Isolated experiments and basic verification.
+- Persistent execution history and interruption reporting.
+
+## Technology choices
+
+| Area | Technology |
+|---|---|
+| Language | Python 3.14 |
+| Desktop interface | Tkinter |
+| Database | SQLite |
+| Scheduling | Python scheduling |
+| Testing | unittest |
+| Diagnostics | Python logging |
+
+## Development status
+
+Product discovery, requirements engineering, technology investigation and architecture design are complete.
+
+Implementation has not started. The initial planned demonstration will use simulated agent responses and resource information.
+
+Live autonomous execution requires further validation of provider permissions, resource protection and game isolation.
+
+There is currently no runnable release.
