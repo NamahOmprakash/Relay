@@ -6,11 +6,11 @@ Relay is designed to help developers continue useful work during periods when th
 
 ## Run the desktop application
 
-The current version checks SQLite connectivity and opens a small status window. It uses only the Python standard library. Task management, scheduling and AI integrations are planned.
+Register one game, save its development objective and return to it after restarting Relay. The desktop app uses only the Python standard library. Task management, scheduling and AI integrations are planned.
 
 ### Set up on macOS
 
-Use Python 3.14 with Tkinter and SQLite support. From the project root, create a virtual environment once, then activate it and check the interpreter.
+Use Python 3.14 with Tkinter and SQLite 3.37 or later for strict tables. From the project root, create a virtual environment once, then activate it and check the interpreter.
 
 ```sh
 python3.14 -m venv .venv
@@ -29,9 +29,18 @@ In a new terminal, run `source .venv/bin/activate` again from the project root. 
 python -m relay
 ```
 
-Relay runs `SELECT 1` against an in-memory SQLite database, closes the connection and opens a window showing **Startup complete** and **SQLite connection verified.** The check creates no database file or application tables.
+### Register a game
 
-Use **Close** or the native window control to exit. The terminal logs startup and shutdown. If the SQLite check fails, Relay logs an error and exits before opening the window.
+1. Enter a game name and a current development objective. For example, a fictional game called *Lantern Vale* might have the objective “Complete the tutorial and test the first gate.”
+2. Select **Register game**. Both fields are required. Check the name before saving because it stays fixed after registration.
+3. Use **Close** or the window close control. Run `python -m relay` again to see the saved name and objective.
+4. Choose **Edit objective**, then **Save changes** or **Cancel**. Closing with unsaved changes asks for confirmation.
+
+### Where Relay saves your data
+
+Relay stores the registration in `~/.relay/relay.sqlite3` under your home directory. Checkouts run by the same user share this database. Registration requires no game files, credentials or network access.
+
+If a save fails, your draft stays in the window. If another window saved first, copy your draft before reopening Relay to see the latest version. If Relay cannot open its database, it logs an error in the terminal and exits. Keep the database intact and check directory access and version compatibility.
 
 ### Run the tests
 
@@ -39,7 +48,7 @@ Use **Close** or the native window control to exit. The terminal logs startup an
 python -m unittest discover -s tests -v
 ```
 
-The tests use real in-memory and temporary SQLite databases. They substitute the window function to test startup and error handling without opening a window. Run Relay separately to check the desktop interface.
+The tests use real in-memory and temporary SQLite databases, including for restart, conflicting edits and failed writes. Startup tests substitute the window function. To exercise the desktop interface, follow the registration steps above or edit and cancel an existing objective.
 
 Setup, launch, shutdown and tests were verified on Apple Silicon with macOS 27.3, Python 3.14.0, Tk 8.6.17 and SQLite 3.50.4. Other platforms remain unverified.
 
@@ -83,6 +92,6 @@ A developer could use Relay in six steps.
 
 ## Development status
 
-The desktop foundation runs locally. The first planned demonstration of task execution will use simulated agent responses and resource information.
+Registration and objective editing run locally. The first planned demonstration of task execution will use simulated agent responses and resource information.
 
 Live autonomous execution requires further validation of provider permissions, resource protection and game isolation.
